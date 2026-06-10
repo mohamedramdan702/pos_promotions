@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_config_form_inherit_promotion1" model="ir.ui.view">
+        <field name="name">pos.config.form.inherit.promotion1</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="inside">
+                    <group string="Promotion 1">
+                        <field name="promotion1_category_ids" widget="many2many_tags"/>
+                        <field name="promotion1_min_qty"
+                               string="Min Quantity (buy at least X to trigger)"/>
+                        <field name="promotion1_discount_qty"
+                               string="Qty to Discount (cheapest items)"/>
+                        <field name="promotion1_discount"
+                               string="Discount %"/>
+                    </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<odoo>-->
+
+<!--    &lt;!&ndash; POS Config Form (the right place since fields are on pos.config) &ndash;&gt;-->
+<!--    <record id="pos_config_form_inherit_promotion1" model="ir.ui.view">-->
+<!--        <field name="name">pos.config.form.inherit.promotion1</field>-->
+<!--        <field name="model">pos.config</field>-->
+<!--        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//form/sheet" position="inside">-->
+<!--                <group string="Promotion 1">-->
+<!--                    <field name="promotion1_category_ids"-->
+<!--                           widget="many2many_tags"/>-->
+<!--                    <field name="promotion1_min_qty"/>-->
+<!--                    <field name="promotion1_discount"/>-->
+<!--                </group>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--</odoo>-->

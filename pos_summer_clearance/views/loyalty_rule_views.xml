@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit the Conditional Rules wizard form to add Summer Clearance tiers -->
+    <record id="loyalty_rule_view_form_inherit_summer" model="ir.ui.view">
+        <field name="name">loyalty.rule.view.form.inherit.summer.clearance</field>
+        <field name="model">loyalty.rule</field>
+        <field name="inherit_id" ref="loyalty.loyalty_rule_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Summer Clearance Tiered Discount (POS)">
+                    <field name="is_summer_clearance_rule" string="Enable Discount"/>
+                </group>
+                <group invisible="not is_summer_clearance_rule"
+                       string="Discount Tiers"
+                       col="1">
+                    <field name="summer_tier_ids"
+                           nolabel="1"
+                           widget="one2many_list"
+                           context="{'default_rule_id': id}">
+                        <list editable="bottom">
+                            <field name="min_qty" string="Min Quantity" optional="show"/>
+                            <field name="discount" string="Discount (%)" optional="show"/>
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
